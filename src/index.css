@@ -1,0 +1,175 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Trading Journal Design System - Dark Theme */
+
+@layer base {
+  :root {
+    --background: 210 25% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 217 24% 17%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 217 24% 17%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 19% 25%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 217 19% 25%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 19% 25%;
+    --accent-foreground: 0 0% 90%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 217 19% 25%;
+    --input: 217 19% 25%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 210 25% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 19% 20%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 217 19% 25%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Trading Journal Semantic Colors */
+    --trading-bg: 210 25% 12%;
+    --trading-card: 217 24% 17%;
+    --trading-profit: 142 71% 45%;
+    --trading-loss: 0 84% 60%;
+    --trading-neutral: 215 20% 65%;
+    --trading-accent: 217 91% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-trading-bg text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-trading-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+@layer components {
+  .trading-card {
+    @apply bg-trading-card border border-border rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  .profit-text {
+    @apply text-trading-profit font-semibold;
+  }
+
+  .loss-text {
+    @apply text-trading-loss font-semibold;
+  }
+
+  .metric-card {
+    @apply trading-card flex flex-col space-y-2;
+  }
+
+  .strategy-card {
+    @apply trading-card hover:border-trading-accent/50 transition-colors duration-200;
+  }
+
+  /* Enhanced Animations */
+  .animate-fade-in {
+    @apply opacity-0 animate-[fadeIn_0.6s_ease-out_forwards];
+  }
+
+  .animate-scale-in {
+    @apply scale-95 animate-[scaleIn_0.4s_ease-out_forwards];
+  }
+
+  .animate-slide-up {
+    @apply translate-y-4 opacity-0 animate-[slideUp_0.5s_ease-out_forwards];
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gradient text animation */
+.gradient-text {
+  @apply bg-gradient-to-r from-trading-accent via-trading-profit to-trading-accent bg-clip-text text-transparent;
+  background-size: 200% auto;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 200% center;
+  }
+}
